@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --background: #070707;
+  --background-elevated: #101010;
+  --surface: #151515;
+  --surface-strong: #1d1d1d;
+  --foreground: #f4f0e8;
+  --foreground-muted: #a39d93;
+  --foreground-soft: #6d685f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #c9a25c;
+  --accent-soft: rgba(201, 162, 92, 0.16);
+  --accent-border: rgba(201, 162, 92, 0.3);
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-ambient: 0 30px 100px rgba(0, 0, 0, 0.45);
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --measure: 72rem;
+  --body-measure: 42rem;
+  --lh-tight: 1.02;
+  --lh-base: 1.6;
+  --tracking-display: -0.06em;
+  --tracking-tight: -0.03em;
+  --tracking-wide: 0.16em;
+  --anchor-offset: 15rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --anchor-offset: 7rem;
+  }
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    background: var(--background);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--anchor-offset);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(circle at top, rgba(201, 162, 92, 0.08), transparent 38%),
+      radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.04), transparent 24%),
+      linear-gradient(180deg, #0b0b0c 0%, #070707 48%, #050505 100%);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "liga" 1, "calt" 1, "ss01" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(201, 162, 92, 0.28);
+    color: var(--foreground);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--foreground);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 10vw, 7rem);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-display);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: clamp(2.125rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.1;
+    font-weight: 550;
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  blockquote {
+    margin: 0;
+  }
+
+  p {
+    line-height: var(--lh-base);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.18em;
+  }
+
+  strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--foreground-muted);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--foreground-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  .content-shell {
+    width: min(100% - 2rem, var(--measure));
+    margin-inline: auto;
+  }
+
+  .page-gutter {
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+
+  .section-stack {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 63.999rem) {
+    .section-stack {
+      padding-bottom: var(--anchor-offset);
+    }
+  }
+
+  .surface-panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: blur(14px);
+  }
+
+  .gold-accent {
+    color: var(--accent);
+  }
+
+  .text-muted {
+    color: var(--foreground-muted);
+  }
+
+  .eyebrow {
+    color: var(--foreground-muted);
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .fine-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  }
+
+  .anchor-target {
+    scroll-margin-top: var(--anchor-offset);
+  }
+}
